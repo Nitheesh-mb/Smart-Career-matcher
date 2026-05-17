@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Career Match</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">Resume analyzer</p>
+      <h1>Smart Career Match</h1>
+      <p class="summary">Upload one or more resumes and see the best matching career roles by skill fit.</p>
+    </section>
+
+    <section class="panel">
+      <form id="form" class="form">
+        <label>
+          <span>Your name</span>
+          <input type="text" name="name" placeholder="Candidate name" required>
+        </label>
+
+        <label>
+          <span>Resume files</span>
+          <input type="file" name="resumes" id="resumes" multiple accept=".pdf,.docx,.txt" required>
+        </label>
+
+        <button type="submit">Analyze resumes</button>
+      </form>
+
+      <div id="loading" class="loading" hidden>Analyzing resumes...</div>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

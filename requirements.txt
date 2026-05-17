@@ -1,0 +1,3 @@
+Flask
+PyMuPDF
+docx2txt

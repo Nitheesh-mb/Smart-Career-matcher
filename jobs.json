@@ -1,0 +1,9 @@
+[
+{"title": "Java Full Stack Developer", "skills": "java spring spring-boot hibernate rest api jpa mysql html css javascript react"},
+{"title": "Backend Java Developer", "skills": "java spring spring-boot microservices rest api sql postgres mysql docker"},
+{"title": "Frontend Developer", "skills": "html css javascript react angular vue bootstrap responsive ui ux"},
+{"title": "AI / ML Engineer", "skills": "python scikit-learn tensorflow pytorch nlp data-analysis machine-learning"},
+{"title": "DevOps Engineer", "skills": "docker kubernetes ci cd jenkins aws gcp terraform cloud"},
+{"title": "Data Engineer", "skills": "python sql spark etl hadoop airflow data-pipelines"},
+{"title": "Full Stack Developer (Node)", "skills": "nodejs express mongodb react api javascript"}
+]
