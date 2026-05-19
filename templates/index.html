@@ -3,36 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Career Match</title>
+  <meta name="description" content="Smart Career Match - Upload your resume and discover the best matching career roles by skill fit. AI-powered resume analysis tool.">
+  <title>Smart Career Match — Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="/" class="logo" id="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">CareerMatch</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <span class="nav-badge">Free Tool</span>
+      </nav>
+    </div>
+  </header>
+
   <main class="shell">
-    <section class="intro">
-      <p class="eyebrow">Resume analyzer</p>
-      <h1>Smart Career Match</h1>
-      <p class="summary">Upload one or more resumes and see the best matching career roles by skill fit.</p>
+    <!-- Hero intro -->
+    <section class="intro" id="intro">
+      <p class="eyebrow">AI-Powered Resume Analyzer</p>
+      <h1>Find Your Perfect <span class="gradient-text">Career Match</span></h1>
+      <p class="summary">Upload one or more resumes and instantly discover the best matching career roles based on your skills. Get actionable insights to level up your job search.</p>
     </section>
 
-    <section class="panel">
+    <!-- Upload panel -->
+    <section class="panel" id="upload-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Upload & Analyze</h2>
+        <p class="panel-subtitle">Supports PDF, DOCX, and TXT files (up to 16 MB)</p>
+      </div>
+
       <form id="form" class="form">
-        <label>
-          <span>Your name</span>
-          <input type="text" name="name" placeholder="Candidate name" required>
-        </label>
+        <div class="form-grid">
+          <div class="form-group" id="name-group">
+            <label for="name-input">
+              <span class="label-text">Your Name</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10 10a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0H3z"/></svg>
+              <input type="text" name="name" id="name-input" placeholder="Enter your name" required>
+            </div>
+          </div>
 
-        <label>
-          <span>Resume files</span>
-          <input type="file" name="resumes" id="resumes" multiple accept=".pdf,.docx,.txt" required>
-        </label>
+          <div class="form-group" id="file-group">
+            <label for="resumes">
+              <span class="label-text">Resume Files</span>
+            </label>
+            <div class="file-drop-zone" id="drop-zone">
+              <input type="file" name="resumes" id="resumes" multiple accept=".pdf,.docx,.txt" required>
+              <div class="file-drop-content">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M20 16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2"/></svg>
+                <p class="drop-text"><strong>Click to browse</strong> or drag & drop</p>
+                <p class="drop-hint">PDF, DOCX, TXT — up to 16 MB</p>
+              </div>
+              <div class="file-selected" id="file-selected" hidden>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                <span id="file-count">0 files selected</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <button type="submit">Analyze resumes</button>
+        <button type="submit" class="btn-primary" id="submit-btn">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+          <span>Analyze Resumes</span>
+        </button>
       </form>
 
-      <div id="loading" class="loading" hidden>Analyzing resumes...</div>
+      <div id="loading" class="loading-state" hidden>
+        <div class="spinner"></div>
+        <span>Analyzing your resumes…</span>
+      </div>
+
       <div id="results" class="results" aria-live="polite"></div>
     </section>
+
+
   </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Smart Career Match. Built for smarter job hunting.</p>
+    </div>
+  </footer>
 
   <script src="/static/js/app.js"></script>
 </body>
